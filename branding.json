@@ -1,5 +1,5 @@
 {
-  "rileyssite.us":   { "name": "Fanduel",                "subtitle": "FD",    "logo": "p1-logo.png" },
-  "rileyssitep2.us": { "name": "Draftkings",             "subtitle": "DK",    "logo": "p2-logo.png" },
-  "rileyssitep3.us": { "name": "Golden Nugget", "subtitle": "GN", "logo": "p3-logo.png" }
+  "rileyssite.us":   { "name": "P1",                "subtitle": "P1",    "logo": "p1-logo.png" },
+  "rileyssitep2.us": { "name": "P2",             "subtitle": "P2",    "logo": "p2-logo.png" },
+  "rileyssitep3.us": { "name": "P3", "subtitle": "P3", "logo": "p3-logo.png" }
 }
