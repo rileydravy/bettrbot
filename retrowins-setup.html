@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RetroWins Setup Guide - BettrBot</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #0a0a0a;
+            --bg-card: #111111;
+            --border: #222222;
+            --text: #e6edf3;
+            --text-dim: #7d8590;
+            --green: #00d26a;
+            --green-dim: rgba(0, 210, 106, 0.1);
+            --blue: #58a6ff;
+            --red: #f85149;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Nav */
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px 24px;
+        }
+        .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .nav-logo .bettr { color: var(--text); }
+        .nav-logo .bot { color: var(--green); }
+        .nav-logo .dot-com { color: var(--text-dim); font-size: 14px; font-weight: 500; }
+        .nav-back {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-back:hover { color: var(--text); }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 60px 24px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: var(--green-dim);
+            border: 1px solid rgba(0, 210, 106, 0.2);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--green);
+            margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+        .hero p {
+            color: var(--text-dim);
+            font-size: 16px;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        /* Video */
+        .video-section {
+            max-width: 700px;
+            margin: 0 auto 40px;
+            padding: 0 24px;
+        }
+        .video-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .video-container video {
+            width: 100%;
+            display: block;
+        }
+
+        /* Game tile in the "open the game" step */
+        .step-game {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 16px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            max-width: 380px;
+        }
+        .step-game img {
+            height: 110px;
+            width: auto;
+            border-radius: 8px;
+            display: block;
+            flex-shrink: 0;
+        }
+        .step-game-name {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.3;
+        }
+        .step-game-sub {
+            display: block;
+            font-size: 13px;
+            color: var(--text-dim);
+            margin-top: 2px;
+        }
+
+        /* Steps */
+        .steps {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+        .step {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .step-number {
+            position: absolute;
+            top: -14px;
+            left: 28px;
+            background: var(--green);
+            color: #000;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .step-number.optional {
+            width: auto;
+            padding: 0 10px;
+            border-radius: 100px;
+            font-size: 11px;
+            letter-spacing: 0.3px;
+        }
+        .step h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .step p {
+            color: var(--text-dim);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+        .step p:last-child { margin-bottom: 0; }
+
+        .step ol, .step ul {
+            color: var(--text-dim);
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 8px 0 8px 20px;
+        }
+        .step li { margin-bottom: 6px; }
+        .step li:last-child { margin-bottom: 0; }
+
+        .step-code {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--green);
+            margin: 12px 0;
+            word-break: break-all;
+            user-select: all;
+        }
+
+        .step-note {
+            background: rgba(88, 166, 255, 0.08);
+            border: 1px solid rgba(88, 166, 255, 0.15);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 13px;
+            color: var(--blue);
+            margin-top: 16px;
+        }
+
+        .step-warning {
+            background: rgba(248, 81, 73, 0.08);
+            border: 1px solid rgba(248, 81, 73, 0.15);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 13px;
+            color: var(--red);
+            margin-top: 16px;
+        }
+
+        .step-best {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin-top: 16px;
+        }
+        .step-best-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+        .step-best p {
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+        .step-img-snap {
+            display: block;
+            width: 100%;
+            max-width: 365px;
+            margin: 14px auto;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        kbd {
+            display: inline-block;
+            padding: 2px 8px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--text);
+        }
+
+        strong { color: var(--text); }
+
+        .step-img {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin: 16px 0 8px;
+        }
+        /* Small game-tile screenshot: shown at its real size so it stays sharp */
+        .step-img-tile {
+            display: block;
+            width: 100%;
+            max-width: 194px;
+            margin: 18px auto 6px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        .img-caption {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-dim);
+            margin-bottom: 4px;
+        }
+
+        /* Connector line between steps */
+        .step-connector {
+            width: 2px;
+            height: 20px;
+            background: var(--border);
+            margin: 0 auto;
+        }
+
+        /* Support */
+        .support {
+            text-align: center;
+            padding: 40px 24px 60px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .support p {
+            color: var(--text-dim);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        .support a {
+            color: var(--green);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .support a:hover { text-decoration: underline; }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 24px;
+            border-top: 1px solid var(--border);
+            color: var(--text-dim);
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 28px; }
+            .step { padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <a href="/" class="nav-logo">
+            <span class="bettr">Bettr</span><span class="bot">Bot</span><span class="dot-com">.com</span>
+        </a>
+        <a href="/" class="nav-back">← Back to Home</a>
+    </nav>
+    <div class="hero">
+        <h1>How to Connect</h1>
+    </div>
+    <div class="video-section">
+        <div class="video-container">
+            <video controls playsinline>
+                <source src="retrowins-setup-tutorial.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <div class="steps">
+        <div class="step">
+            <div class="step-number">1</div>
+            <h3>Click Connect</h3>
+            <p>In BettrBot, choose your browser (<strong>Chrome</strong>, <strong>Edge</strong> or <strong>Brave</strong>) and click <strong>Connect</strong>. A new browser window opens on RetroWins. The first time, copying your browser profile can take up to 30 seconds.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <h3>Log In and Open Gravity Blackjack</h3>
+            <p>Log in to your RetroWins account in that window, make sure you're playing with <strong>Sweeps Coins (SC)</strong>, then search for <strong>Gravity Blackjack</strong> and open it. Once the table loads, BettrBot shows <strong>Connected</strong> with your SC balance, and the <strong>Start</strong> button appears.</p>
+            <div class="step-game">
+                <img src="data:image/jpeg;base64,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" alt="Gravity Blackjack game tile">
+                <div>
+                    <span class="step-game-name">Gravity Blackjack</span>
+                    <span class="step-game-sub">ICONIC21 · Live Blackjack</span>
+                </div>
+            </div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <h3>Set Your Bet and Press Start</h3>
+            <p>In BettrBot, fill in:</p>
+            <ul>
+                <li><strong>Bet Size</strong>: a whole number of SC from 1 to 20.</li>
+                <li><strong>Unplayed Balance</strong> (optional): the SC you still have to play through. BettrBot stops once Wagered in Statistics reaches it. Leave it blank to keep playing until you press <strong>Stop</strong>.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="support">
+        <p>Need help? Text us anytime.</p>
+        <a href="sms:+12243044728">(224) 304-4728</a>
+    </div>
+    <div class="footer">
+        © 2026 BettrBot. For entertainment purposes only.
+    </div>
+</body>
+</html>
