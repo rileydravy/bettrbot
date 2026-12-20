@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crown Coins Setup Guide - BettrBot</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #0a0a0a;
+            --bg-card: #111111;
+            --border: #222222;
+            --text: #e6edf3;
+            --text-dim: #7d8590;
+            --green: #00d26a;
+            --green-dim: rgba(0, 210, 106, 0.1);
+            --blue: #58a6ff;
+            --red: #f85149;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Nav */
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px 24px;
+        }
+        .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .nav-logo .bettr { color: var(--text); }
+        .nav-logo .bot { color: var(--green); }
+        .nav-logo .dot-com { color: var(--text-dim); font-size: 14px; font-weight: 500; }
+        .nav-back {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-back:hover { color: var(--text); }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 60px 24px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: var(--green-dim);
+            border: 1px solid rgba(0, 210, 106, 0.2);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--green);
+            margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+        .hero p {
+            color: var(--text-dim);
+            font-size: 16px;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        /* Video */
+        .video-section {
+            max-width: 700px;
+            margin: 0 auto 40px;
+            padding: 0 24px;
+        }
+        .video-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .video-container video {
+            width: 100%;
+            display: block;
+        }
+
+        /* Game tile in the "open the game" step */
+        .step-game {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 16px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            max-width: 380px;
+        }
+        .step-game img {
+            height: 110px;
+            width: auto;
+            border-radius: 8px;
+            display: block;
+            flex-shrink: 0;
+        }
+        .step-game-name {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.3;
+        }
+        .step-game-sub {
+            display: block;
+            font-size: 13px;
+            color: var(--text-dim);
+            margin-top: 2px;
+        }
+
+        /* Steps */
+        .steps {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+        .step {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .step-number {
+            position: absolute;
+            top: -14px;
+            left: 28px;
+            background: var(--green);
+            color: #000;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .step-number.optional {
+            width: auto;
+            padding: 0 10px;
+            border-radius: 100px;
+            font-size: 11px;
+            letter-spacing: 0.3px;
+        }
+        .step h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .step p {
+            color: var(--text-dim);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+        .step p:last-child { margin-bottom: 0; }
+
+        .step ol, .step ul {
+            color: var(--text-dim);
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 8px 0 8px 20px;
+        }
+        .step li { margin-bottom: 6px; }
+        .step li:last-child { margin-bottom: 0; }
+
+        .step-code {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--green);
+            margin: 12px 0;
+            word-break: break-all;
+            user-select: all;
+        }
+
+        .step-note {
+            background: rgba(88, 166, 255, 0.08);
+            border: 1px solid rgba(88, 166, 255, 0.15);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 13px;
+            color: var(--blue);
+            margin-top: 16px;
+        }
+
+        .step-warning {
+            background: rgba(248, 81, 73, 0.08);
+            border: 1px solid rgba(248, 81, 73, 0.15);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 13px;
+            color: var(--red);
+            margin-top: 16px;
+        }
+
+        .step-best {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin-top: 16px;
+        }
+        .step-best-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+        .step-best p {
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+        .step-img-snap {
+            display: block;
+            width: 100%;
+            max-width: 365px;
+            margin: 14px auto;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        kbd {
+            display: inline-block;
+            padding: 2px 8px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--text);
+        }
+
+        strong { color: var(--text); }
+
+        .step-img {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin: 16px 0 8px;
+        }
+        /* Small game-tile screenshot: shown at its real size so it stays sharp */
+        .step-img-tile {
+            display: block;
+            width: 100%;
+            max-width: 194px;
+            margin: 18px auto 6px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        .img-caption {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-dim);
+            margin-bottom: 4px;
+        }
+
+        /* Connector line between steps */
+        .step-connector {
+            width: 2px;
+            height: 20px;
+            background: var(--border);
+            margin: 0 auto;
+        }
+
+        /* Support */
+        .support {
+            text-align: center;
+            padding: 40px 24px 60px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .support p {
+            color: var(--text-dim);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        .support a {
+            color: var(--green);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .support a:hover { text-decoration: underline; }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 24px;
+            border-top: 1px solid var(--border);
+            color: var(--text-dim);
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 28px; }
+            .step { padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <a href="/" class="nav-logo">
+            <span class="bettr">Bettr</span><span class="bot">Bot</span><span class="dot-com">.com</span>
+        </a>
+        <a href="/" class="nav-back">← Back to Home</a>
+    </nav>
+    <div class="hero">
+        <h1>How to Connect</h1>
+    </div>
+    <div class="video-section">
+        <div class="video-container">
+            <video controls playsinline>
+                <source src="crowncoins-setup-tutorial.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <div class="steps">
+        <div class="step">
+            <div class="step-number">1</div>
+            <h3>Click Connect</h3>
+            <p>In BettrBot, choose your browser (Chrome, Edge or Brave) and click <strong>Connect</strong>. A new browser window opens on Crown Coins.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <h3>Log In and Open JetX</h3>
+            <p>Log in to your Crown Coins account in that window, search for <strong>JetX</strong> and open it. Once JetX loads, BettrBot shows Connected and the Start button appears.</p>
+            <div class="step-game">
+                <img src="data:image/jpeg;base64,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" alt="JetX game tile">
+                <div>
+                    <span class="step-game-name">JetX</span>
+                    <span class="step-game-sub">SmartSoft · Crash</span>
+                </div>
+            </div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <h3>Keep JetX's Auto Play Off</h3>
+            <p>BettrBot places the bets itself on JetX's left bet panel. Leave JetX's own <strong>Auto Play</strong> off and don't bet on the left panel yourself while the bot is running.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step">
+            <div class="step-number">4</div>
+            <h3>Set Your Bet and Press Start</h3>
+            <p>In BettrBot, fill in:</p>
+            <ul>
+                <li><strong>Bet Size</strong>: the coins to bet each round (0.10 SC or more in Sweeps Coins).</li>
+                <li><strong>Cash Out At</strong>: where JetX collects your bet. It starts at 1.01x.</li>
+                <li><strong>Stop at Wager</strong> (optional): how many coins to wager in total. Leave it blank to keep betting until you press Stop.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="support">
+        <p>Need help? Text us anytime.</p>
+        <a href="sms:+12243044728">(224) 304-4728</a>
+    </div>
+    <div class="footer">
+        © 2026 BettrBot. For entertainment purposes only.
+    </div>
+</body>
+</html>
